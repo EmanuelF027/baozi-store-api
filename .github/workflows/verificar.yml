@@ -26,11 +26,20 @@ jobs:
         with:
           name: resultado-postman
           path: resultado.html
-      - name: Disponibilizar relatório portátil
+      - name: Capturar as telas do relatório original
         run: |
-          echo '<details><summary>Relatório HTML do Postman (gzip/base64)</summary>' >> "$GITHUB_STEP_SUMMARY"
+          pip install playwright --quiet
+          python .github/capturas.py
+          zip -q -j capturas.zip capturas/*.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capturas-postman
+          path: capturas.zip
+      - name: Disponibilizar cópia portátil das capturas
+        run: |
+          echo '<details><summary>Capturas do Postman (ZIP/base64)</summary>' >> "$GITHUB_STEP_SUMMARY"
           echo >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          gzip -c resultado.html | base64 >> "$GITHUB_STEP_SUMMARY"
+          base64 capturas.zip >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           echo '</details>' >> "$GITHUB_STEP_SUMMARY"
