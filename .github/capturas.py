@@ -24,7 +24,7 @@ with sync_playwright() as engine:
         titulo.click()
         status = painel.locator(".http").first.inner_text() if painel.locator(".http").count() else ""
         if indice == 1:
-            painel.get_by_text("Response headers", exact=True).click()
+            painel.get_by_text("Response headers", exact=False).click()
         if status.startswith("204"):
             pass
         elif status.startswith("409"):
