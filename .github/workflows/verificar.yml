@@ -15,7 +15,7 @@ jobs:
           cache: maven
       - run: mvn --batch-mode clean package
       - run: curl -fsSL https://dl-cli.pstmn.io/install/unix.sh | sh
-      - name: Executar a API e testar as 12 requisições
+      - name: Executar a API e testar as 13 requisições
         run: |
           java -jar target/baozi-store-1.0.0.jar > api.log 2>&1 &
           pid=$!
