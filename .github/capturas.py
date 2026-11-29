@@ -18,7 +18,8 @@ with sync_playwright() as engine:
     nomes = page.locator(".execution-name").all_text_contents()
     assert len(nomes) == 13
     for indice, nome in enumerate(nomes, 1):
-        titulo = page.locator(".execution-name").filter(has_text=nome.strip())
+        titulo = page.locator(".execution-name").nth(indice - 1)
+        titulo.scroll_into_view_if_needed()
         painel = titulo.locator("xpath=ancestor::div[contains(concat(' ',normalize-space(@class),' '),' dynamic-accordion ')][1]")
         titulo.click()
         status = painel.locator(".http").first.inner_text() if painel.locator(".http").count() else ""
