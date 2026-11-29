@@ -28,7 +28,7 @@ jobs:
           path: resultado.html
       - name: Capturar as telas do relatório original
         run: |
-          pip install playwright --quiet
+          pip install playwright pillow --quiet
           python .github/capturas.py
           zip -q -j capturas.zip capturas/*.jpg
       - uses: actions/upload-artifact@v4
